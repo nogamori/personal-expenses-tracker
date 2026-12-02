@@ -6,6 +6,10 @@ The app went through **beta** (`0.9.0-beta.N`) and **release candidate** (`1.0.0
 From 1.0.0: MAJOR for breaking data or API changes, MINOR for new features, PATCH for fixes.
 `schemaVersion` inside `data/expenses.json` is separate and only changes when the data format changes.
 
+## [1.1.1] - 2026-12-02
+### Documentation
+- README: known limitation of PDFs without a text layer (for example a browser's *Print to PDF*), with ways around it.
+
 ## [1.1.0] - 2026-11-27
 ### Added
 - **Regional format** (*Settings › Regional format*): number, currency symbol position, date and time. *Automatic* follows the settings of the computer that runs the server (macOS and Windows; elsewhere, and on the phone page, the browser's language and region). A choice made there applies to the dashboard and the phone page.

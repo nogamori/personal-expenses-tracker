@@ -116,6 +116,16 @@ A third way works on **any** phone and any computer: a small script or automatio
 
 The JSON the model returns is checked before it is imported: dates, amounts, currencies and category names are normalised, card numbers are masked, and anything the server cannot place goes to *Other › Unclassified* with a note. A model can make mistakes, so look at the new entries now and then; the Data tab's review tools and *Undo* are there for that.
 
+### Known limitation: PDFs without a text layer
+A PDF made with a browser's *Print to PDF* (for example a Shopify invoice printed from the order page) often has no text layer: the letters are drawn as shapes, with no fonts inside. It looks normal on screen, but any step that reads the PDF as text gets nothing, so the model has nothing to read and the import is empty. Photos and screenshots are not affected, because the model reads them as images.
+
+What to do:
+- Download the store's own invoice (a link such as *Download invoice* in the e-mail) instead of printing the page; those PDFs normally carry real text.
+- Or share a **screenshot** of the receipt.
+- Automations that convert every PDF page to an image before the model reads it avoid the problem, but they must handle PDFs with several pages.
+
+Whether a PDF has text: open it and try to select a word; if you cannot, it has no text layer.
+
 ## Receipt prompt
 `prompts/receipt-prompt.template.md` holds the wording. `data/receipt-prompt.md` is built from it, from your categories (with their descriptions), the prompt rules, your home city and your trips, and is regenerated whenever the server starts or categories change. Your automation should read the generated file; edit the template, never the generated file.
 
